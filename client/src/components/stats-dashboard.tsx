@@ -70,8 +70,8 @@ export function StatsDashboard({ type = "single" }: StatsDashboardProps) {
                 itemStyle={{ color: '#f8fafc' }}
               />
               <Legend />
-              <Bar dataKey="avgDelay" name="Avg Delay (min)" fill="#f43f5e" radius={[4, 4, 0, 0]} />
-              <Bar dataKey="flights" name="Total Flights" fill="#0ea5e9" radius={[4, 4, 0, 0]} />
+              <Bar dataKey="avgDelay" name="Avg Delay (min)" fill="#f43f5e" radius={[4, 4, 0, 0]} isAnimationActive={false} />
+              <Bar dataKey="flights" name="Total Flights" fill="#0ea5e9" radius={[4, 4, 0, 0]} isAnimationActive={false} />
             </BarChart>
         </ResponsiveContainer>
       </div>
