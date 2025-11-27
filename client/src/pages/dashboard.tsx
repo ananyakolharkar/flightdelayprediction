@@ -1,0 +1,114 @@
+import { useState } from "react";
+import { Activity, CloudRain, Wind, Radio } from "lucide-react";
+import { FlightForm } from "@/components/flight-form";
+import { PredictionResultCard } from "@/components/prediction-result";
+import { StatsDashboard } from "@/components/stats-dashboard";
+import { mockPredictDelay, type PredictionInput, type PredictionResult } from "@/lib/mock-prediction";
+import bgImage from "@assets/generated_images/dark_blue_digital_aviation_map_background_with_data_lines.png";
+
+export default function Dashboard() {
+  const [isLoading, setIsLoading] = useState(false);
+  const [prediction, setPrediction] = useState<PredictionResult | null>(null);
+
+  const handlePredict = async (data: PredictionInput) => {
+    setIsLoading(true);
+    try {
+      const result = await mockPredictDelay(data);
+      setPrediction(result);
+    } catch (error) {
+      console.error("Prediction failed", error);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  return (
+    <div className="min-h-screen w-full text-foreground relative overflow-x-hidden">
+      {/* Background Layer */}
+      <div className="fixed inset-0 z-0">
+        <img 
+          src={bgImage} 
+          alt="Background" 
+          className="w-full h-full object-cover opacity-40"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-background/80 via-background/50 to-background/90" />
+      </div>
+
+      {/* Content Layer */}
+      <div className="relative z-10 container mx-auto px-4 py-8 max-w-7xl">
+        
+        {/* Header */}
+        <header className="flex items-center justify-between mb-12 border-b border-white/10 pb-6">
+          <div className="flex items-center gap-4">
+            <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center border border-primary/20">
+              <Activity className="w-6 h-6 text-primary" />
+            </div>
+            <div>
+              <h1 className="text-3xl font-display font-bold text-white tracking-tight">SkyCast <span className="text-primary">Analytics</span></h1>
+              <p className="text-muted-foreground font-mono text-sm">Flight Delay Prediction Engine v2.4</p>
+            </div>
+          </div>
+
+          <div className="hidden md:flex gap-6 text-sm font-mono text-muted-foreground">
+            <div className="flex items-center gap-2">
+              <CloudRain className="w-4 h-4" />
+              <span>NY: Rain 12°C</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <Wind className="w-4 h-4" />
+              <span>Wind: 12kt NW</span>
+            </div>
+            <div className="flex items-center gap-2 text-green-400">
+              <Radio className="w-4 h-4 animate-pulse" />
+              <span>System Online</span>
+            </div>
+          </div>
+        </header>
+
+        {/* Main Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          
+          {/* Left Column: Input Form (4 cols) */}
+          <div className="lg:col-span-4 space-y-8">
+            <section>
+              <h3 className="text-sm font-mono text-primary uppercase tracking-widest mb-4">01. Flight Data Input</h3>
+              <FlightForm onSubmit={handlePredict} isLoading={isLoading} />
+            </section>
+
+            <section className="hidden lg:block">
+              <div className="glass-panel p-6 rounded-xl border border-white/5">
+                 <h4 className="text-sm font-display text-white mb-2">Model Architecture</h4>
+                 <p className="text-xs text-muted-foreground leading-relaxed">
+                   Powered by Apache Spark streaming analytics. Utilizing Random Forest classification on 10M+ historical flight records combined with real-time weather API streams.
+                 </p>
+              </div>
+            </section>
+          </div>
+
+          {/* Middle Column: Prediction Result (4 cols) */}
+          <div className="lg:col-span-4">
+             <h3 className="text-sm font-mono text-primary uppercase tracking-widest mb-4">02. Live Analysis</h3>
+             <div className="h-full min-h-[400px]">
+               <PredictionResultCard result={prediction} />
+             </div>
+          </div>
+
+          {/* Right Column: Stats (4 cols) */}
+          <div className="lg:col-span-4">
+            <h3 className="text-sm font-mono text-primary uppercase tracking-widest mb-4">03. Route Intelligence</h3>
+            <div className="h-full min-h-[400px]">
+              <StatsDashboard />
+            </div>
+          </div>
+
+        </div>
+
+        <footer className="mt-20 text-center border-t border-white/5 pt-8">
+          <p className="text-xs text-muted-foreground font-mono">
+            SYSTEM STATUS: OPERATIONAL | LATENCY: 42MS | SPARK CLUSTER: CONNECTED
+          </p>
+        </footer>
+      </div>
+    </div>
+  );
+}
