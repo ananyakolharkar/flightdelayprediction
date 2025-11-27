@@ -46,7 +46,7 @@ export function StatsDashboard({ type = "single" }: StatsDashboardProps) {
         </select>
       </div>
       
-      <div className="flex-1 w-full min-h-[200px]">
+      <div className="w-full h-[250px]">
         <ResponsiveContainer width="100%" height="100%">
             <BarChart
               data={batchFlightData}
@@ -76,7 +76,7 @@ export function StatsDashboard({ type = "single" }: StatsDashboardProps) {
         </ResponsiveContainer>
       </div>
 
-      <div className="grid grid-cols-3 gap-4 mt-6 pt-6 border-t border-white/10 text-center">
+      <div className="grid grid-cols-3 gap-4 mt-6 pt-6 border-t border-white/10 text-center mt-auto">
         <div>
           <span className="block text-2xl font-mono font-bold text-white">
             {type === "single" ? "84%" : "1.2k"}
