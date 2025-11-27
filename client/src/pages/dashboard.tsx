@@ -132,22 +132,41 @@ export default function Dashboard() {
             </div>
 
             <div className="lg:col-span-8">
-              <section className="h-full">
-                 <h3 className="text-sm font-mono text-primary uppercase tracking-widest mb-4">02. Batch Analysis Output</h3>
-                 <div className="h-[500px]">
-                   {batchUploaded ? (
-                     <BatchResults />
-                   ) : (
-                     <div className="glass-panel p-8 rounded-xl tech-border h-full flex flex-col items-center justify-center text-center opacity-50">
-                       <Database className="w-16 h-16 text-muted-foreground mb-4 opacity-20" />
-                       <h3 className="text-lg font-display text-muted-foreground">No Data Loaded</h3>
-                       <p className="text-sm text-muted-foreground/60 max-w-[200px] mt-2">
-                         Upload a CSV or JSON dataset to view batch analysis results.
-                       </p>
-                     </div>
-                   )}
-                 </div>
-              </section>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8 h-full">
+                <section className="h-full flex flex-col">
+                   <h3 className="text-sm font-mono text-primary uppercase tracking-widest mb-4">02. Batch Analysis Output</h3>
+                   <div className="flex-1 min-h-[400px]">
+                     {batchUploaded ? (
+                       <BatchResults />
+                     ) : (
+                       <div className="glass-panel p-8 rounded-xl tech-border h-full flex flex-col items-center justify-center text-center opacity-50">
+                         <Database className="w-16 h-16 text-muted-foreground mb-4 opacity-20" />
+                         <h3 className="text-lg font-display text-muted-foreground">No Data Loaded</h3>
+                         <p className="text-sm text-muted-foreground/60 max-w-[200px] mt-2">
+                           Upload a CSV or JSON dataset to view batch analysis results.
+                         </p>
+                       </div>
+                     )}
+                   </div>
+                </section>
+
+                <section className="h-full flex flex-col">
+                  <h3 className="text-sm font-mono text-primary uppercase tracking-widest mb-4">03. Fleet Analytics</h3>
+                  <div className="flex-1 min-h-[400px]">
+                    {batchUploaded ? (
+                      <StatsDashboard type="batch" />
+                    ) : (
+                      <div className="glass-panel p-8 rounded-xl tech-border h-full flex flex-col items-center justify-center text-center opacity-50">
+                        <Activity className="w-16 h-16 text-muted-foreground mb-4 opacity-20" />
+                        <h3 className="text-lg font-display text-muted-foreground">Waiting for Data</h3>
+                        <p className="text-sm text-muted-foreground/60 max-w-[200px] mt-2">
+                          Dataset analytics will appear here after processing.
+                        </p>
+                      </div>
+                    )}
+                  </div>
+                </section>
+              </div>
             </div>
           </div>
         )}
