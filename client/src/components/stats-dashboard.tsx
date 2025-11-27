@@ -38,7 +38,7 @@ export function StatsDashboard({ type = "single" }: StatsDashboardProps) {
     <div className="glass-panel p-6 rounded-xl tech-border h-full flex flex-col">
       <div className="flex items-center justify-between mb-6">
         <h2 className="text-xl font-display font-semibold text-white">
-          {type === "single" ? "Historical Route Performance" : "Fleet Analysis"}
+          {type === "single" ? "Airline Comparison" : "Fleet Analysis"}
         </h2>
         <select className="bg-transparent text-xs text-muted-foreground border border-white/10 rounded px-2 py-1">
           <option>Last 6 Months</option>
@@ -48,47 +48,6 @@ export function StatsDashboard({ type = "single" }: StatsDashboardProps) {
       
       <div className="flex-1 w-full min-h-[200px]">
         <ResponsiveContainer width="100%" height="100%">
-          {type === "single" ? (
-            <AreaChart
-              data={singleFlightData}
-              margin={{ top: 10, right: 10, left: -20, bottom: 0 }}
-            >
-              <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.1)" vertical={false} />
-              <XAxis 
-                dataKey="month" 
-                tick={{fill: '#94a3b8', fontSize: 12}} 
-                axisLine={false}
-                tickLine={false}
-              />
-              <YAxis 
-                tick={{fill: '#94a3b8', fontSize: 12}} 
-                axisLine={false}
-                tickLine={false}
-              />
-              <Tooltip 
-                contentStyle={{ backgroundColor: '#0f172a', borderColor: '#1e293b', color: '#f8fafc' }}
-                itemStyle={{ color: '#f8fafc' }}
-              />
-              <Area 
-                type="monotone" 
-                dataKey="onTime" 
-                stackId="1" 
-                stroke="#0ea5e9" 
-                fill="#0ea5e9" 
-                fillOpacity={0.2} 
-                name="On Time %"
-              />
-              <Area 
-                type="monotone" 
-                dataKey="delay" 
-                stackId="1" 
-                stroke="#f43f5e" 
-                fill="#f43f5e" 
-                fillOpacity={0.2} 
-                name="Delay %"
-              />
-            </AreaChart>
-          ) : (
             <BarChart
               data={batchFlightData}
               margin={{ top: 10, right: 10, left: -20, bottom: 0 }}
@@ -114,7 +73,6 @@ export function StatsDashboard({ type = "single" }: StatsDashboardProps) {
               <Bar dataKey="avgDelay" name="Avg Delay (min)" fill="#f43f5e" radius={[4, 4, 0, 0]} />
               <Bar dataKey="flights" name="Total Flights" fill="#0ea5e9" radius={[4, 4, 0, 0]} />
             </BarChart>
-          )}
         </ResponsiveContainer>
       </div>
 
