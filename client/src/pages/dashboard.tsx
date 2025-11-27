@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Activity, CloudRain, Wind, Radio, Database, Plane } from "lucide-react";
+import { Activity, CloudRain, Wind, Radio, Database, Plane, TrendingUp } from "lucide-react";
 import { FlightForm } from "@/components/flight-form";
 import { PredictionResultCard } from "@/components/prediction-result";
 import { StatsDashboard } from "@/components/stats-dashboard";
@@ -116,7 +116,17 @@ export default function Dashboard() {
             <div className="lg:col-span-4">
               <h3 className="text-sm font-mono text-primary uppercase tracking-widest mb-4">03. Route Intelligence</h3>
               <div className="h-full min-h-[400px]">
-                <StatsDashboard />
+                {prediction ? (
+                  <StatsDashboard />
+                ) : (
+                  <div className="glass-panel p-8 rounded-xl tech-border h-full flex flex-col items-center justify-center text-center opacity-50">
+                    <TrendingUp className="w-16 h-16 text-muted-foreground mb-4 opacity-20" />
+                    <h3 className="text-lg font-display text-muted-foreground">Awaiting Analysis</h3>
+                    <p className="text-sm text-muted-foreground/60 max-w-[200px] mt-2">
+                      Run a prediction to generate historical performance graphs for this route.
+                    </p>
+                  </div>
+                )}
               </div>
             </div>
           </div>
