@@ -5,9 +5,11 @@ import { PredictionResultCard } from "@/components/prediction-result";
 import { StatsDashboard } from "@/components/stats-dashboard";
 import { DatasetUpload } from "@/components/dataset-upload";
 import { BatchResults } from "@/components/batch-results";
-import { mockPredictDelay, type PredictionInput, type PredictionResult } from "@/lib/mock-prediction";
+import { type PredictionInput, type PredictionResult } from "@/lib/mock-prediction";
+import { predictDelay } from "@/lib/api";
 import bgImage from "@assets/generated_images/dark_blue_digital_aviation_map_background_with_data_lines.png";
 import { Button } from "@/components/ui/button";
+import { toast } from "@/hooks/use-toast";
 
 type Mode = "single" | "batch";
 
@@ -20,10 +22,19 @@ export default function Dashboard() {
   const handlePredict = async (data: PredictionInput) => {
     setIsLoading(true);
     try {
-      const result = await mockPredictDelay(data);
+      const result = await predictDelay(data);
       setPrediction(result);
-    } catch (error) {
+      toast({
+        title: "Prediction Complete",
+        description: `Risk Level: ${result.riskLevel} (${result.delayProbability}% probability)`,
+      });
+    } catch (error: any) {
       console.error("Prediction failed", error);
+      toast({
+        title: "Prediction Failed",
+        description: error.message || "Unable to predict delay. Please try again.",
+        variant: "destructive",
+      });
     } finally {
       setIsLoading(false);
     }
