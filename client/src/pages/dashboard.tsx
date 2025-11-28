@@ -1,16 +1,15 @@
 import { useState } from "react";
-import { Activity, CloudRain, Wind, Radio, Database, Plane, TrendingUp, Zap } from "lucide-react";
+import { Activity, CloudRain, Wind, Radio, Database, Plane, TrendingUp } from "lucide-react";
 import { FlightForm } from "@/components/flight-form";
 import { PredictionResultCard } from "@/components/prediction-result";
 import { StatsDashboard } from "@/components/stats-dashboard";
 import { DatasetUpload } from "@/components/dataset-upload";
 import { BatchResults } from "@/components/batch-results";
-import { SparkMonitor } from "@/components/spark-monitor";
 import { mockPredictDelay, type PredictionInput, type PredictionResult } from "@/lib/mock-prediction";
 import bgImage from "@assets/generated_images/dark_blue_digital_aviation_map_background_with_data_lines.png";
 import { Button } from "@/components/ui/button";
 
-type Mode = "single" | "batch" | "system";
+type Mode = "single" | "batch";
 
 export default function Dashboard() {
   const [mode, setMode] = useState<Mode>("single");
@@ -81,25 +80,12 @@ export default function Dashboard() {
                  <Database className="w-4 h-4" />
                  BATCH DATASET
                </Button>
-               <Button 
-                 variant="ghost" 
-                 size="sm" 
-                 onClick={() => setMode("system")}
-                 className={`gap-2 font-mono text-xs h-8 ${mode === "system" ? "bg-primary text-primary-foreground hover:bg-primary/90" : "text-muted-foreground hover:text-white"}`}
-               >
-                 <Zap className="w-4 h-4" />
-                 SPARK CLUSTER
-               </Button>
              </div>
           </div>
         </header>
 
         {/* Main Grid */}
-        {mode === "system" ? (
-          <div className="animate-in fade-in slide-in-from-bottom-4 duration-500 h-[600px]">
-            <SparkMonitor />
-          </div>
-        ) : mode === "single" ? (
+        {mode === "single" ? (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
             {/* Left Column: Input Form (4 cols) */}
             <div className="lg:col-span-4 space-y-8">
